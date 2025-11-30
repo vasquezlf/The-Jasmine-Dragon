@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Jasmine Dragon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              jasmine: {
+                50: '#f4f7f2',
+                100: '#e3ebe0',
+                200: '#c5d9c0',
+                500: '#4A5D23', // Deep mossy green
+                700: '#3a4a1c',
+              },
+              fire: {
+                500: '#C55836', // Rust/Burnt Orange
+                600: '#a34224',
+              },
+              cream: '#FDFBF7', // Warm paper background
+            },
+            fontFamily: {
+              script: ['Caveat', 'cursive'],
+              sans: ['Inter', 'sans-serif'],
+            },
+            keyframes: {
+              'leaf-fall': {
+                '0%': { transform: 'translateY(-10%) rotate(0deg)', opacity: '0' },
+                '10%': { opacity: '0.8' },
+                '90%': { opacity: '0.8' },
+                '100%': { transform: 'translateY(110vh) rotate(360deg)', opacity: '0' },
+              },
+              'leaf-sway': {
+                '0%, 100%': { transform: 'translateX(-20px)' },
+                '50%': { transform: 'translateX(20px)' },
+              },
+              'mist-rise': {
+                '0%': { transform: 'translateY(0) scale(1)', opacity: '0' },
+                '30%': { opacity: '0.3' },
+                '100%': { transform: 'translateY(-100px) scale(1.5)', opacity: '0' },
+              }
+            },
+            animation: {
+              'leaf-fall-slow': 'leaf-fall 20s linear infinite',
+              'leaf-fall-medium': 'leaf-fall 15s linear infinite',
+              'leaf-fall-fast': 'leaf-fall 10s linear infinite',
+              'leaf-sway-slow': 'leaf-sway 6s ease-in-out infinite',
+              'leaf-sway-medium': 'leaf-sway 4s ease-in-out infinite',
+              'mist-slow': 'mist-rise 8s ease-out infinite',
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-cream text-gray-800 antialiased h-screen overflow-hidden">
+    <div id="root" class="h-full"></div>
+  </body>
+</html>
